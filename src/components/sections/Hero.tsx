@@ -11,29 +11,50 @@ export const Hero = () => {
 
   const y = useTransform(scrollYProgress, [0, 1], [0, 300]);
 
-  const badges = [
-    { label: '0.001mm', subtitle: 'Toleranties' },
-    { label: '24/7', subtitle: 'Productie' },
-    { label: 'ISO 9001', subtitle: 'Gecertificeerd' },
+  const usps = [
+    { 
+      icon: (
+        <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+      ),
+      value: '±2 µm', 
+      label: 'Precisie Tolerantie' 
+    },
+    { 
+      icon: (
+        <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      value: '24/7', 
+      label: 'Productie Service' 
+    },
+    { 
+      icon: (
+        <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      value: 'ISO Certified', 
+      label: '9001 & 13485' 
+    },
   ];
 
   return (
     <section 
       ref={ref}
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-900"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-900 pt-20"
     >
       {/* Full Screen Hero Background Image */}
-      <motion.div
-        className="absolute inset-0"
-        style={{ y }}
-      >
+      <div className="absolute inset-0">
         {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        <motion.div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed"
           style={{ 
             backgroundImage: "url('/assets/fotosproductiehal/IMG_1833.jpg')",
-            backgroundAttachment: 'fixed'
+            y: y
           }}
         />
         
@@ -68,13 +89,12 @@ export const Hero = () => {
           color="white"
           continuousAnimation={true}
         />
-      </motion.div>
+      </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Content - Takes more space */}
+        <div className="max-w-4xl">
+          {/* Content */}
           <motion.div
-            className="lg:col-span-7"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
@@ -113,84 +133,65 @@ export const Hero = () => {
               Waar kwaliteit en betrouwbaarheid voorop staan.
             </motion.p>
 
-            {/* Floating Badges - More Compact */}
+            {/* Premium USP Cards */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="flex flex-wrap gap-4 mb-8"
+              className="grid grid-cols-3 gap-3 md:gap-4 mb-8 max-w-4xl"
             >
-              {badges.map((badge, index) => (
+              {usps.map((usp, index) => (
                 <motion.div
-                  key={badge.label}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.9 + index * 0.1 }}
-                  whileHover={{ y: -3, scale: 1.05 }}
-                  className="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg px-5 py-3 cursor-default"
+                  key={usp.label}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.9 + index * 0.15, duration: 0.6 }}
+                  whileHover={{ y: -8, scale: 1.03 }}
+                  className="group relative bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-lg border border-white/30 rounded-lg md:rounded-2xl p-3 md:p-6 cursor-default overflow-hidden"
                 >
-                  <div className="text-xl font-bold text-white font-mono">
-                    {badge.label}
+                  {/* Animated gradient background on hover */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  />
+                  
+                  {/* Glow effect */}
+                  <div className="absolute -inset-1 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0 rounded-2xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500" />
+                  
+                  <div className="relative z-10">
+                    {/* Icon */}
+                    <motion.div 
+                      className="text-primary mb-2 md:mb-3 group-hover:scale-110 transition-transform duration-300"
+                      whileHover={{ rotate: [0, -10, 10, 0] }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <div className="w-6 h-6 md:w-8 md:h-8">
+                        {usp.icon}
+                      </div>
+                    </motion.div>
+                    
+                    {/* Value */}
+                    <div className="text-xl md:text-2xl lg:text-3xl font-black text-white mb-0.5 md:mb-1 font-heading tracking-tight">
+                      {index === 2 ? (
+                        <>
+                          <span className="md:hidden">ISO</span>
+                          <span className="hidden md:inline">{usp.value}</span>
+                        </>
+                      ) : (
+                        usp.value
+                      )}
+                    </div>
+                    
+                    {/* Label */}
+                    <div className="text-[10px] md:text-xs lg:text-sm text-white/80 font-medium leading-tight">
+                      {usp.label}
+                    </div>
                   </div>
-                  <div className="text-xs text-white/80 mt-1">
-                    {badge.subtitle}
-                  </div>
+
+                  {/* Corner accent */}
+                  <div className="absolute top-0 right-0 w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-primary/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </motion.div>
               ))}
             </motion.div>
-          </motion.div>
-
-          {/* CTA Buttons - Sidebar Style */}
-          <motion.div
-            className="lg:col-span-5 flex flex-col gap-4 lg:items-end"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          >
-            <motion.a
-              href="#expertise"
-              className="group relative bg-navy/90 backdrop-blur-sm border border-white/20 text-white px-8 py-4 font-bold text-lg hover:bg-navy transition-all overflow-hidden w-full lg:w-64"
-              whileHover={{ scale: 1.03, x: -5 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <span className="relative z-10">Oplossingen</span>
-              <motion.div
-                className="absolute right-0 top-0 bottom-0 w-1 bg-primary"
-                initial={{ scaleY: 0 }}
-                whileHover={{ scaleY: 1 }}
-                transition={{ duration: 0.3 }}
-              />
-            </motion.a>
-            
-            <motion.a
-              href="#productie"
-              className="group relative bg-navy/90 backdrop-blur-sm border border-white/20 text-white px-8 py-4 font-bold text-lg hover:bg-navy transition-all overflow-hidden w-full lg:w-64"
-              whileHover={{ scale: 1.03, x: -5 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <span className="relative z-10">Machinepark</span>
-              <motion.div
-                className="absolute right-0 top-0 bottom-0 w-1 bg-primary"
-                initial={{ scaleY: 0 }}
-                whileHover={{ scaleY: 1 }}
-                transition={{ duration: 0.3 }}
-              />
-            </motion.a>
-
-            <motion.a
-              href="#contact"
-              className="group relative bg-primary backdrop-blur-sm text-white px-8 py-4 font-bold text-lg hover:bg-primary-dark transition-all overflow-hidden w-full lg:w-64 mt-2"
-              whileHover={{ scale: 1.03, x: -5 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <span className="relative z-10">Contact</span>
-              <motion.div
-                className="absolute inset-0 bg-white/10"
-                initial={{ scaleX: 0, originX: 0 }}
-                whileHover={{ scaleX: 1 }}
-                transition={{ duration: 0.3 }}
-              />
-            </motion.a>
           </motion.div>
         </div>
       </div>

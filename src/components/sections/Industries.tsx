@@ -20,6 +20,12 @@ export const Industries = () => {
 
   const industries: Industry[] = [
     {
+      title: 'SEMICONDUCTOR',
+      description: 'Ultra-nauwkeurige componenten voor de halfgeleiderindustrie met ISO 13485 certificering en cleanroom productie.',
+      image: '/assets/fotosproductiehal/IMG_1825.jpg',
+      color: 'from-purple-600/80 to-purple-800/80'
+    },
+    {
       title: 'MARITIEM',
       description: 'Precisieonderdelen voor scheepsbouw en maritieme toepassingen. Van kleine componenten tot complexe assemblages.',
       image: '/assets/fotosproductiehal/IMG_1812.jpg',
@@ -36,12 +42,20 @@ export const Industries = () => {
       description: 'Betrouwbare precisiewerk voor defensie en veiligheidstoepassingen met hoogste niveau van kwaliteitsborging.',
       image: '/assets/fotosproductiehal/IMG_1820.jpg',
       color: 'from-slate-700/80 to-slate-900/80'
+    },
+    {
+      title: 'MEDICAL',
+      description: 'Precisie componenten voor medische apparatuur en instrumenten met ISO 13485 certificering voor de hoogste kwaliteitsnormen.',
+      image: '/assets/fotosproductiehal/IMG_1810.jpg',
+      color: 'from-emerald-600/80 to-emerald-800/80'
     }
   ];
 
-  const y1 = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [-50, 50]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const y1 = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-30, 30]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y4 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+  const y5 = useTransform(scrollYProgress, [0, 1], [30, -30]);
 
   return (
     <section 
@@ -84,26 +98,22 @@ export const Industries = () => {
           </p>
         </motion.div>
 
-        {/* Industries Grid with Diagonal Layout */}
-        <div className="relative h-[600px] md:h-[700px] max-w-6xl mx-auto">
-          {/* Maritime - Left */}
+        {/* Industries Grid - 5 Column Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-7xl mx-auto">
+          {/* Semiconductor */}
           <motion.div
-            className="absolute left-0 top-0 w-full md:w-1/3 h-[280px] md:h-full cursor-pointer group"
+            className="cursor-pointer group h-[400px]"
             style={{ y: y1 }}
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.8 }}
             onHoverStart={() => setActiveIndustry(0)}
             onHoverEnd={() => setActiveIndustry(null)}
           >
             <motion.div
-              className="relative h-full overflow-hidden shadow-2xl"
-              style={{
-                transform: 'rotate(-8deg)',
-                transformOrigin: 'center'
-              }}
-              whileHover={{ scale: 1.05, rotate: -6 }}
+              className="relative h-full overflow-hidden shadow-2xl rounded-2xl"
+              whileHover={{ scale: 1.05, y: -10 }}
               transition={{ duration: 0.4 }}
             >
               <img
@@ -123,7 +133,7 @@ export const Industries = () => {
                   <div className="w-20 h-20 mx-auto mb-4 rounded-full border-4 border-white flex items-center justify-center">
                     <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm" />
                   </div>
-                  <h3 className="text-4xl md:text-5xl font-extrabold text-white tracking-wider drop-shadow-lg">
+                  <h3 className="text-3xl md:text-4xl font-extrabold text-white tracking-wider drop-shadow-lg">
                     {industries[0].title}
                   </h3>
                 </motion.div>
@@ -137,27 +147,27 @@ export const Industries = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-center text-white">
-                  <h3 className="text-3xl font-bold mb-4">{industries[0].title}</h3>
-                  <p className="text-lg leading-relaxed">{industries[0].description}</p>
+                  <h3 className="text-2xl font-bold mb-3">{industries[0].title}</h3>
+                  <p className="text-sm md:text-base leading-relaxed">{industries[0].description}</p>
                 </div>
               </motion.div>
             </motion.div>
           </motion.div>
 
-          {/* Aviation - Center */}
+          {/* Maritime */}
           <motion.div
-            className="absolute left-0 md:left-1/3 top-[200px] md:top-0 w-full md:w-1/3 h-[280px] md:h-full cursor-pointer group z-10"
+            className="cursor-pointer group h-[400px]"
             style={{ y: y2 }}
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
             onHoverStart={() => setActiveIndustry(1)}
             onHoverEnd={() => setActiveIndustry(null)}
           >
             <motion.div
-              className="relative h-full overflow-hidden shadow-2xl"
-              whileHover={{ scale: 1.05, rotate: 0 }}
+              className="relative h-full overflow-hidden shadow-2xl rounded-2xl"
+              whileHover={{ scale: 1.05, y: -10 }}
               transition={{ duration: 0.4 }}
             >
               <img
@@ -177,7 +187,7 @@ export const Industries = () => {
                   <div className="w-20 h-20 mx-auto mb-4 rounded-full border-4 border-white flex items-center justify-center">
                     <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm" />
                   </div>
-                  <h3 className="text-4xl md:text-5xl font-extrabold text-white tracking-wider drop-shadow-lg">
+                  <h3 className="text-3xl md:text-4xl font-extrabold text-white tracking-wider drop-shadow-lg">
                     {industries[1].title}
                   </h3>
                 </motion.div>
@@ -191,31 +201,27 @@ export const Industries = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-center text-white">
-                  <h3 className="text-3xl font-bold mb-4">{industries[1].title}</h3>
-                  <p className="text-lg leading-relaxed">{industries[1].description}</p>
+                  <h3 className="text-2xl font-bold mb-3">{industries[1].title}</h3>
+                  <p className="text-sm md:text-base leading-relaxed">{industries[1].description}</p>
                 </div>
               </motion.div>
             </motion.div>
           </motion.div>
 
-          {/* Defense - Right */}
+          {/* Aviation */}
           <motion.div
-            className="absolute left-0 md:left-2/3 top-[400px] md:top-0 w-full md:w-1/3 h-[280px] md:h-full cursor-pointer group"
+            className="cursor-pointer group h-[400px]"
             style={{ y: y3 }}
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.8 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
             onHoverStart={() => setActiveIndustry(2)}
             onHoverEnd={() => setActiveIndustry(null)}
           >
             <motion.div
-              className="relative h-full overflow-hidden shadow-2xl"
-              style={{
-                transform: 'rotate(8deg)',
-                transformOrigin: 'center'
-              }}
-              whileHover={{ scale: 1.05, rotate: 6 }}
+              className="relative h-full overflow-hidden shadow-2xl rounded-2xl"
+              whileHover={{ scale: 1.05, y: -10 }}
               transition={{ duration: 0.4 }}
             >
               <img
@@ -235,7 +241,7 @@ export const Industries = () => {
                   <div className="w-20 h-20 mx-auto mb-4 rounded-full border-4 border-white flex items-center justify-center">
                     <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm" />
                   </div>
-                  <h3 className="text-4xl md:text-5xl font-extrabold text-white tracking-wider drop-shadow-lg">
+                  <h3 className="text-3xl md:text-4xl font-extrabold text-white tracking-wider drop-shadow-lg">
                     {industries[2].title}
                   </h3>
                 </motion.div>
@@ -249,8 +255,116 @@ export const Industries = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-center text-white">
-                  <h3 className="text-3xl font-bold mb-4">{industries[2].title}</h3>
-                  <p className="text-lg leading-relaxed">{industries[2].description}</p>
+                  <h3 className="text-2xl font-bold mb-3">{industries[2].title}</h3>
+                  <p className="text-sm md:text-base leading-relaxed">{industries[2].description}</p>
+                </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Defense */}
+          <motion.div
+            className="cursor-pointer group h-[400px]"
+            style={{ y: y4 }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            onHoverStart={() => setActiveIndustry(3)}
+            onHoverEnd={() => setActiveIndustry(null)}
+          >
+            <motion.div
+              className="relative h-full overflow-hidden shadow-2xl rounded-2xl"
+              whileHover={{ scale: 1.05, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <img
+                src={industries[3].image}
+                alt={industries[3].title}
+                className="w-full h-full object-cover"
+              />
+              <div className={`absolute inset-0 bg-gradient-to-br ${industries[3].color} mix-blend-multiply`} />
+              
+              {/* Industry Label */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <motion.div
+                  className="text-center"
+                  initial={{ scale: 0.9, opacity: 0.8 }}
+                  whileHover={{ scale: 1.1, opacity: 1 }}
+                >
+                  <div className="w-20 h-20 mx-auto mb-4 rounded-full border-4 border-white flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm" />
+                  </div>
+                  <h3 className="text-3xl md:text-4xl font-extrabold text-white tracking-wider drop-shadow-lg">
+                    {industries[3].title}
+                  </h3>
+                </motion.div>
+              </div>
+
+              {/* Hover Overlay */}
+              <motion.div
+                className="absolute inset-0 bg-black/70 backdrop-blur-sm p-6 flex items-center justify-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: activeIndustry === 3 ? 1 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="text-center text-white">
+                  <h3 className="text-2xl font-bold mb-3">{industries[3].title}</h3>
+                  <p className="text-sm md:text-base leading-relaxed">{industries[3].description}</p>
+                </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Medical */}
+          <motion.div
+            className="cursor-pointer group h-[400px]"
+            style={{ y: y5 }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            onHoverStart={() => setActiveIndustry(4)}
+            onHoverEnd={() => setActiveIndustry(null)}
+          >
+            <motion.div
+              className="relative h-full overflow-hidden shadow-2xl rounded-2xl"
+              whileHover={{ scale: 1.05, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <img
+                src={industries[4].image}
+                alt={industries[4].title}
+                className="w-full h-full object-cover"
+              />
+              <div className={`absolute inset-0 bg-gradient-to-br ${industries[4].color} mix-blend-multiply`} />
+              
+              {/* Industry Label */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <motion.div
+                  className="text-center"
+                  initial={{ scale: 0.9, opacity: 0.8 }}
+                  whileHover={{ scale: 1.1, opacity: 1 }}
+                >
+                  <div className="w-20 h-20 mx-auto mb-4 rounded-full border-4 border-white flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm" />
+                  </div>
+                  <h3 className="text-3xl md:text-4xl font-extrabold text-white tracking-wider drop-shadow-lg">
+                    {industries[4].title}
+                  </h3>
+                </motion.div>
+              </div>
+
+              {/* Hover Overlay */}
+              <motion.div
+                className="absolute inset-0 bg-black/70 backdrop-blur-sm p-6 flex items-center justify-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: activeIndustry === 4 ? 1 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="text-center text-white">
+                  <h3 className="text-2xl font-bold mb-3">{industries[4].title}</h3>
+                  <p className="text-sm md:text-base leading-relaxed">{industries[4].description}</p>
                 </div>
               </motion.div>
             </motion.div>

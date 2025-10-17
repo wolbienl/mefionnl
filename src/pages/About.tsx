@@ -122,7 +122,7 @@ export const About = () => {
                 },
                 {
                   title: 'Flexibiliteit en Snelheid',
-                  description: 'Strikte kwaliteitscontroles (ISO 9001) en voldoen aan de hoogste SLA\'s in de high tech industrie.',
+                  description: 'Strikte kwaliteitscontroles (ISO 9001 & ISO 13485) en voldoen aan de hoogste SLA\'s in de high tech industrie.',
                   icon: <ZapIcon size={48} />
                 },
                 {
@@ -190,17 +190,41 @@ export const About = () => {
               </h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-xl p-8 shadow-md"
+                className="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow"
               >
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">ISO 9001 Gecertificeerd</h3>
                 <p className="text-gray-700">
-                  Wij hanteren strikte kwaliteitscontroles volgens ISO 9001 normen en kunnen 
-                  voldoen aan de hoogste SLA's in de high tech industrie.
+                  Ons kwaliteitsmanagementsysteem voldoet aan de hoogste internationale normen voor 
+                  kwaliteitsmanagement.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow"
+              >
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">ISO 13485 Gecertificeerd</h3>
+                <p className="text-gray-700">
+                  Gecertificeerd voor medische hulpmiddelen volgens de hoogste kwaliteitsnormen 
+                  voor de medische sector.
                 </p>
               </motion.div>
 
@@ -208,12 +232,18 @@ export const About = () => {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-xl p-8 shadow-md"
+                transition={{ delay: 0.2 }}
+                className="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow"
               >
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Continue Ontwikkeling</h3>
                 <p className="text-gray-700">
-                  Door regelmatige opleidingen zijn onze mensen voorzien van de laatste kennis, 
-                  en door continue investeringen in R&D blijven we vooroplopen in precisietechniek.
+                  Door regelmatige opleidingen en continue investeringen in R&D blijven we 
+                  vooroplopen in precisietechniek.
                 </p>
               </motion.div>
             </div>

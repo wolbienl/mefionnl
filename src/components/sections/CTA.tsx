@@ -70,7 +70,7 @@ export const CTA = () => {
             </motion.a>
             
             <motion.a
-              href="tel:+31123456789"
+              href="tel:+31529450398"
               className="bg-primary hover:bg-primary-dark text-white px-10 py-5 text-lg font-bold rounded-lg transition-all shadow-lg hover:shadow-xl"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
@@ -88,12 +88,12 @@ export const CTA = () => {
             className="mt-16 flex flex-col sm:flex-row gap-8 justify-center text-white/70"
           >
             <motion.a
-              href="tel:+31123456789"
+              href="tel:+31529450398"
               className="flex items-center gap-3 hover:text-white transition-colors group"
               whileHover={{ scale: 1.05 }}
             >
               <PhoneIcon size={24} />
-              <span className="font-mono">+31 (0)12 345 6789</span>
+              <span className="font-mono">+31 (0)529 450398</span>
             </motion.a>
             <div className="flex items-center gap-3">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -91,7 +91,7 @@ export const Production = () => {
                     <div className="space-y-2 text-white drop-shadow-md">
                       <p className="text-sm">Precisie: 0.001mm</p>
                       <p className="text-sm">24/7 Beschikbaar</p>
-                      <p className="text-sm">ISO 9001 Gecertificeerd</p>
+                      <p className="text-sm">ISO 9001 & ISO 13485</p>
                     </div>
                   </div>
                 </motion.div>

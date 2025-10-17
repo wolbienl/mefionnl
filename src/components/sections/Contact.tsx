@@ -325,8 +325,8 @@ export const Contact = () => {
               <h3 className="text-xl font-bold text-gray-900 mb-2 font-heading">Adres</h3>
               <p className="text-gray-600">
                 Mefion Instrumentmakerij<br />
-                Industrieweg 123<br />
-                1234 AB Plaats<br />
+                Pieter Bruegelstraat 5<br />
+                7731 SK Ommen<br />
                 Nederland
               </p>
             </motion.div>
@@ -336,10 +336,21 @@ export const Contact = () => {
               className="bg-white rounded-2xl p-8 border border-gray-200 shadow-md hover:shadow-xl transition-all"
             >
               <div className="text-primary mb-4"><PhoneIcon size={36} /></div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2 font-heading">Telefoon</h3>
-              <a href="tel:+31123456789" className="text-gray-600 hover:text-primary transition-colors">
-                +31 (0)12 345 6789
-              </a>
+              <h3 className="text-xl font-bold text-gray-900 mb-2 font-heading">Telefoon & Fax</h3>
+              <div className="space-y-2">
+                <div>
+                  <p className="text-xs text-gray-500 mb-1">Telefoon</p>
+                  <a href="tel:+31529450398" className="text-gray-600 hover:text-primary transition-colors block">
+                    +31 (0)529 450398
+                  </a>
+                </div>
+                <div>
+                  <p className="text-xs text-gray-500 mb-1">Fax</p>
+                  <a href="tel:+31529450442" className="text-gray-600 hover:text-primary transition-colors block">
+                    +31 (0)529 450442
+                  </a>
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
@@ -366,6 +377,59 @@ export const Contact = () => {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Google Maps Widget */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16"
+        >
+          <h3 className="text-3xl font-bold text-gray-900 mb-8 text-center font-heading">
+            Bezoek Ons
+          </h3>
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+            <div className="aspect-[16/9] w-full">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2412.831684847!2d6.420947!3d52.520833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c7e6b6a3f6f6b7%3A0x0!2sPieter%20Bruegelstraat%205%2C%207731%20SK%20Ommen!5e0!3m2!1snl!2snl!4v1634567890123!5m2!1snl!2snl"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Mefion Locatie"
+                className="absolute inset-0"
+              />
+            </div>
+            {/* Overlay with address info - appears on hover */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileHover={{ opacity: 1 }}
+              className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy/95 to-transparent p-6 transition-opacity"
+            >
+              <div className="text-white">
+                <h4 className="font-bold text-lg mb-2">Mefion Instrumentmakerij</h4>
+                <p className="text-white/90">
+                  Pieter Bruegelstraat 5<br />
+                  7731 SK Ommen, Nederland
+                </p>
+                <motion.a
+                  href="https://www.google.com/maps/dir//Pieter+Bruegelstraat+5,+7731+SK+Ommen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-3 text-primary hover:text-primary-light transition-colors font-semibold"
+                  whileHover={{ x: 5 }}
+                >
+                  <span>Route plannen</span>
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </motion.a>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
 
       {/* Confetti Animation on Success */}

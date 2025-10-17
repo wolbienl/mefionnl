@@ -27,7 +27,7 @@ export const Services = () => {
     },
     {
       title: "CNC Draaien",
-      description: "We hanteren strikte kwaliteitscontroles (ISO 9001), en kunnen voldoen aan de hoogste SLA's in de high tech industrie. Van prototypes tot serieproductie met constante kwaliteit.",
+      description: "We hanteren strikte kwaliteitscontroles (ISO 9001 & ISO 13485), en kunnen voldoen aan de hoogste SLA's in de high tech industrie. Van prototypes tot serieproductie met constante kwaliteit.",
       icon: <WrenchIcon size={64} />,
       image: "/assets/fotosproductiehal/IMG_1815.jpg"
     },
@@ -76,6 +76,10 @@ export const Services = () => {
     {
       title: "ISO 9001 Gecertificeerd",
       description: "Ons kwaliteitsmanagementsysteem voldoet aan de hoogste internationale normen"
+    },
+    {
+      title: "ISO 13485 Gecertificeerd",
+      description: "Gecertificeerd voor medische hulpmiddelen en producten voor de medische sector"
     },
     {
       title: "Materiaalexpertise",

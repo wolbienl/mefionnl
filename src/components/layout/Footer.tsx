@@ -20,11 +20,11 @@ export const Footer = () => {
             </p>
             <div className="flex gap-6">
               <motion.a
-                href="tel:+31123456789"
+                href="tel:+31529450398"
                 className="text-white/80 hover:text-primary transition-colors font-mono"
                 whileHover={{ scale: 1.05 }}
               >
-                +31 (0)12 345 6789
+                +31 (0)529 450398
               </motion.a>
             </div>
           </div>
@@ -57,8 +57,8 @@ export const Footer = () => {
             </h3>
             <address className="text-white/70 not-italic space-y-2">
               <p className="font-semibold text-white">Mefion Instrumentmakerij</p>
-              <p>Industrieweg 123</p>
-              <p>1234 AB Plaats</p>
+              <p>Pieter Bruegelstraat 5</p>
+              <p>7731 SK Ommen</p>
               <p>Nederland</p>
               <p className="mt-6">
                 <a 
@@ -103,7 +103,7 @@ export const Footer = () => {
               whileHover={{ scale: 1.05 }}
             >
               <span className="w-2 h-2 bg-accent-green rounded-full" />
-              ISO 9001 Gecertificeerd
+              ISO 9001 & ISO 13485 Gecertificeerd
             </motion.span>
           </div>
         </div>
